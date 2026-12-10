@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.honor.hifiplayer'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.honor.hifiplayer'
+        minSdk 24
+        targetSdk 28
+        versionCode 1
+        versionName '0.1.0'
+    }
+}
