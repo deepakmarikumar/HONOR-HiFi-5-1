@@ -1,0 +1,51 @@
+name: Build HONOR HiFi APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'HONOR_HiFi_5_1/**'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install Gradle 8.7
+        run: |
+          wget https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q gradle-8.7-bin.zip
+
+      - name: Build Debug APK
+        run: |
+          ./gradle-8.7/bin/gradle \
+            -p HONOR_HiFi_5_1 \
+            --no-daemon \
+            assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: HONOR-HiFi-5.1-APK
+          path: HONOR_HiFi_5_1/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
